@@ -1,0 +1,35 @@
+// Règles simplifiées — à durcir selon vos besoins
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+
+    match /households/{hid} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn(); // ⚠️ à restreindre au chef
+
+      match /members/{uid} {
+        allow read: if isSignedIn();
+        allow write: if isSignedIn() && request.auth.uid == uid;
+      }
+      match /rooms/{rid} {
+        allow read, write: if isSignedIn();
+        match /tasks/{tid} {
+          allow read, write: if isSignedIn();
+        }
+      }
+      match /task_events/{eid} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn();
+      }
+      match /invites/{token} {
+        allow read, write: if isSignedIn();
+      }
+      match /leaderboards/{periodId} {
+        allow read: if isSignedIn();
+        allow write: if false; // MAJ via Cloud Functions
+      }
+    }
+  }
+}

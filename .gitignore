@@ -1,0 +1,24 @@
+
+# Flutter/Android
+build/
+.dart_tool/
+.gradle/
+.idea/
+.vscode/
+**/google-services.json
+**/GoogleService-Info.plist
+*.keystore
+*.jks
+*.aab
+*.apk
+
+# Firebase
+.firebaserc
+firebase.json
+functions/lib/
+functions/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
